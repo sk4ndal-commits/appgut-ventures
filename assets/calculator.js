@@ -17,8 +17,8 @@
       saveText: fmt(save),
       weeksText: lang === 'de' ? (weeks === 1 ? '1 Woche' : weeks + ' Wochen') : (weeks === 1 ? '1 week' : weeks + ' weeks'),
       formulaText: lang === 'de'
-        ? state.hours + ' h/Woche × 46 Arbeitswochen × ' + state.rate + ' €/h, davon die Hälfte eingespart'
-        : state.hours + ' h/week × 46 working weeks × €' + state.rate + '/h, half of it saved'
+        ? state.hours + ' h/Woche × 46 Arbeitswochen × ' + state.rate + ' €/h × 50 % Automatisierungsanteil'
+        : state.hours + ' h/week × 46 working weeks × €' + state.rate + '/h × 50% automation share'
     };
     document.querySelectorAll('[data-out]').forEach(function (el) {
       el.textContent = out[el.getAttribute('data-out')];
