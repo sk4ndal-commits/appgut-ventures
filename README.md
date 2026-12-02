@@ -1,6 +1,6 @@
 # appgut-ventures.de
 
-Static website for Appgut Ventures (process automation & AI), hosted on GitHub Pages.
+Static website for Appgut Ventures (process consulting with implementation), hosted on GitHub Pages.
 
 | Path | Page |
 | --- | --- |
@@ -19,7 +19,7 @@ Static website for Appgut Ventures (process automation & AI), hosted on GitHub P
 ## Open items
 
 - Impressum: add the Wirtschafts-Identifikationsnummer once the BZSt assigns it (commented out in `impressum.html` and `en/legal-notice.html`).
-- About section: replace the photo placeholder.
+- Confirm the implementation starting price (`ab 1.500 €`) and the FAQ answers on both landing pages.
 - Have Impressum and Datenschutzerklärung checked before relying on them.
 
 ## Deploy
