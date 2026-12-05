@@ -18,7 +18,6 @@ Static website for Appgut Ventures (process automation & AI), hosted on GitHub P
 
 ## Open items
 
-- Impressum: add the Wirtschafts-Identifikationsnummer once the BZSt assigns it (commented out in `impressum.html` and `en/legal-notice.html`).
 - Confirm the implementation starting price (`ab 1.500 €`) on both landing pages.
 - Have Impressum and Datenschutzerklärung checked before relying on them.
 
