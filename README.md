@@ -19,6 +19,7 @@ Static website for Appgut Ventures (process automation & AI), hosted on GitHub P
 ## Open items
 
 - Confirm the implementation starting price (`ab 1.500 €`) on both landing pages.
+- Confirm the AI assistant setup price (`390 €`) and the audit + implementation payback base (`2.190 €`, in `assets/calculator.js`).
 - Have Impressum and Datenschutzerklärung checked before relying on them.
 
 ## Deploy

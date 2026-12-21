@@ -11,7 +11,7 @@
   function render() {
     var cost = state.hours * 46 * state.rate;
     var save = cost * 0.5;
-    var weeks = Math.max(1, Math.ceil(690 / (state.hours * state.rate * 0.5)));
+    var weeks = Math.max(1, Math.ceil(2190 / (state.hours * state.rate * 0.5)));
     var out = {
       costText: fmt(cost),
       saveText: fmt(save),
