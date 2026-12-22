@@ -13,7 +13,7 @@ const t = (g, e) => de ? g : e;
 const num = (n, d = 0) => n.toLocaleString(de ? 'de-DE' : 'en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
 const TX = {
   today: t('Heute', 'Today'), better: t('Verbessert', 'Improved'),
-  waiting: n => n + t(n === 1 ? ' wartet' : ' warten', ' waiting'), clear: t('frei', 'clear'), boss: n => n + t(n === 1 ? ' wartet auf den Chef' : ' warten auf den Chef', ' waiting for the boss'),
+  waiting: n => n + t(n === 1 ? ' wartet' : ' warten', ' waiting'), clear: t('frei', 'clear'), boss: n => n + t(n === 1 ? ' liegt beim Chef' : ' liegen beim Chef', ' with the boss'),
   pass: t('meist nicht nötig', 'most jobs pass by'), upkeep: t('Preise werden gepflegt', 'prices being updated'),
   jobs: n => t(n === 1 ? '1 Auftrag offen' : n + ' Aufträge offen', n === 1 ? '1 job open' : n + ' jobs open'),
   play: t('Weiter', 'Play'), pause: t('Pause', 'Pause'), behind: t('wächst weiter', 'keeps growing'),
@@ -99,9 +99,10 @@ const judge=(v,rate)=>{ // a typical stretch: 100 days, the last 60 measured
 };
 
 /* ---------- page ---------- */
-const stage = $('stage'), labels = $('labels'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const stage = $('stage'), labels = $('labels');
 const CA = '#d9825b', CB = '#5cc2a0';
-let vb = 'auto', rate = 8, W, sel = null, playing = !still, fast = false, started = false, rebuild = null;
+let vb = 'auto', rate = 8, W, sel = null, playing = true, // nothing moves before the visitor starts it
+    fast = false, started = false, rebuild = null;
 function restart() {
   W = world(['today', vb], Math.min(8, rate)); while (W.t < 62 * DAY + 120) step(W, 4);
   W.rate = rate; W.lanes.forEach(l => l.out = []); sel = null; if (rebuild) rebuild();
@@ -134,14 +135,14 @@ $('play').addEventListener('click', () => { playing = !playing; playTxt(); });
 /* ---------- 3D ---------- */
 function show() {
 const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
-const T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z),scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,200),cv=R.domElement;
+const T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z),scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,4,90),cv=R.domElement;
 stage.prepend(cv);R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;cv.tabIndex=0;cv.setAttribute('aria-label',TX.view);
 scene.add(new T.HemisphereLight(0xf1f7ef,0x1d3a30,1.75));
 const sun=new T.DirectionalLight(0xfff3dc,2.6);sun.position.set(-8,17,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:1,far:45});sun.shadow.bias=-.0008;sun.shadow.normalBias=.03;scene.add(sun);
 const M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.75,...o}),add=(g,geo,mat,x=0,y=0,z=0)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;g.add(m);return m};
 const box=(w,h,d)=>new T.BoxGeometry(w,h,d).translate(0,h/2,0),cyl=(r,h,n=20,r2=r)=>new T.CylinderGeometry(r2,r,h,n).translate(0,h/2,0);
 const white=M(0xf6f4ec),dark=M(0x23423a),wood=M(0xc9935a),blue=M(0x3f8f78,{roughness:.4}),glass=M(0xd5f5e8,{emissive:0x8fdcc0,emissiveIntensity:.5}),yel=M(0xf7dc55),red=M(0xd9825b),grey=M(0x9db3a9);
-const tall=()=>stage.clientWidth<860, SX=[-7.4,-3.7,0,3.7,7.4], TOP=.3;
+const tall=()=>stage.clientWidth<900, SX=[-7.4,-3.7,0,3.7,7.4], TOP=.3;
 /* props stand at the back of each station and face the viewer */
 const spin=[];
 const prop={
@@ -196,33 +197,44 @@ function tags(){const t=tall();
     else{const n=l.L.w.q[l.i].length;txt=l.s.rare&&l.L.w.keep?TX.upkeep:l.s.rare&&!n?TX.pass:l.s.who==='boss'&&!l.L.w.bossIn&&n?TX.boss(n):n?TX.waiting(n):TX.clear;l.e.classList.toggle('pd-hot',n>=12);t?pr.set(SX[l.i]+1.25,TOP,z):pr.set(SX[l.i],TOP,z+2.2)}
     if(l.t.textContent!==txt){l.t.textContent=txt;l.w=0}
     if(!l.w){l.w=l.e.offsetWidth;l.h=l.e.offsetHeight}
-    pr.project(cam);const x=(pr.x+1)/2*SW-(l.i<0&&!t?l.w+8:l.w/2),y=(1-pr.y)/2*SH-(l.i<0?l.h-(t?0:14):l.h/2);
-    l.e.style.transform=`translate(${Math.max(4,Math.min(SW-l.w-4,x)).toFixed(1)}px,${Math.max(4,Math.min(SH-l.h-4,y)).toFixed(1)}px)`}}
+    pr.project(cam);
+    l.x=Math.max(4,Math.min(SW-l.w-4,(pr.x+1)/2*SW-(l.i<0&&!t?l.w+8:l.w/2)));
+    l.y=Math.max(4,Math.min(SH-l.h-4,(1-pr.y)/2*SH-(l.i<0?l.h-(t?0:14):l.h/2)))}
+  if(!t)for(const L of lanes){const row=lab.filter(l=>l.L===L&&l.i>=0);
+    for(let n=0;n<4;n++)for(let i=1;i<row.length;i++){const a=row[i-1],b=row[i],o=a.x+a.w+6-b.x;if(o>0){a.x=Math.max(4,a.x-o/2);b.x=Math.min(SW-b.w-4,b.x+o/2)}}}
+  for(const l of lab)l.e.style.transform=`translate(${Math.round(l.x)}px,${Math.round(l.y)}px)`}
 /* camera */
-let az=0,el=.72,touched=false,wasTall=null;
-function size(){SW=stage.clientWidth;SH=stage.clientHeight;R.setSize(SW,SH,false);cam.aspect=SW/SH;cam.updateProjectionMatrix();const t=tall();if(t!==wasTall){wasTall=t;az=t?Math.PI/2:0;el=t?1.02:.78;if(lanes.length){tags0();lay()}}lab.forEach(l=>l.w=0)}
-function aim(now){const t=tall(),v=Math.tan(cam.fov*Math.PI/360),d=(t?Math.max(11.6/(2*v*cam.aspect)+3,19.5/(2*v)):Math.max(21.5/(2*v*cam.aspect)+3.5,11/(2*v))),a=az+(touched||!playing||t?0:Math.sin(now/7000)*.07);
+let az=0,el=.72,wasTall=null;
+function size(){SW=stage.clientWidth;SH=stage.clientHeight;R.setSize(SW,SH,false);cam.aspect=SW/SH;cam.updateProjectionMatrix();const t=tall();if(t!==wasTall){wasTall=t;az=t?Math.PI/2:0;el=t?1.02:.78;if(lanes.length){tags0();lay()}}lab.forEach(l=>l.w=0);if(lanes.length)frame(performance.now(),true)}
+function aim(){const t=tall(),v=Math.tan(cam.fov*Math.PI/360),d=(t?Math.max(11.6/(2*v*cam.aspect)+3,19.5/(2*v)):Math.max(21.5/(2*v*cam.aspect)+3.5,11/(2*v))),a=az;
   cam.position.set(Math.sin(a)*Math.cos(el)*d+(t?-.6:0),Math.sin(el)*d,Math.cos(a)*Math.cos(el)*d);cam.lookAt(t?-.6:0,.2,t?0:.4)}
 const rs=new ResizeObserver(size);rs.observe(stage);
 let drag=null;const cl=()=>el=Math.max(.2,Math.min(1.45,el));
 cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
-cv.onpointermove=e=>{if(!drag)return;touched=true;az-=(e.clientX-drag[0])*.006;el+=(e.clientY-drag[1])*.005;cl();drag=[e.clientX,e.clientY]};
+cv.onpointermove=e=>{if(!drag)return;az-=(e.clientX-drag[0])*.006;el+=(e.clientY-drag[1])*.005;cl();drag=[e.clientX,e.clientY]};
 cv.onpointerup=cv.onpointercancel=()=>drag=null;
-cv.onkeydown=e=>{const k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(k){e.preventDefault();touched=true;az+=k[0];el+=k[1];cl()}};
+cv.onkeydown=e=>{const k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(k){e.preventDefault();az+=k[0];el+=k[1];cl()}};
 /* loop: one working day lasts four seconds */
 let last=0,seen=true,carry=0,lastDay=-1;const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe(stage);
-rebuild=()=>{build();boot=true;lanes.forEach(L=>{for(let i=0;i<60;i++)sheets(L,.1)});boot=false;lastDay=-1};
-size();rebuild();
+rebuild=()=>{build();boot=true;lanes.forEach(L=>{for(let i=0;i<60;i++)sheets(L,.1)});boot=false;lastDay=-1;frame(performance.now(),true)};
+let quality=2,slow=0,count60=0;
+function adapt(ms){ // looks at 45 frames at a time
+  slow+=ms;if(++count60<45)return;const avg=slow/count60;slow=count60=0;
+  if(avg<34||!quality)return;quality--;
+  if(quality===1){R.setPixelRatio(1);R.setSize(SW,SH,false)}else R.shadowMap.autoUpdate=false;
+}
 function frame(now,force){
-  const dt=force?.016:Math.min(.05,(now-last)/1000);last=now;if(!seen&&!force)return;
+  const dt=force?.016:Math.min(.05,(now-last)/1000);if(!force&&seen&&last&&now-last<500)adapt(now-last);last=now;if(!seen&&!force)return;
+  if(!quality&&count60%3===0)R.shadowMap.needsUpdate=true;
   if(playing){carry+=dt*DAY/4*(fast?3:1);while(carry>=2){step(W,2);carry-=2}}
   const d=Math.floor(W.t/DAY);if(d!==lastDay){lastDay=d;dayTxt()}
   for(const L of lanes){sheets(L,dt);const a=L.w.at,x=(L.w.keep?SX[2]:a==null?SX[4]:SX[a])+.95;const dx=x-L.cx;L.cx+=dx*(1-Math.exp(-dt*6));L.clerk.position.set(L.cx,TOP+Math.abs(Math.sin(now/90))*Math.min(.12,Math.abs(dx)*.1)+(a!=null&&playing?Math.abs(Math.sin(now/160))*.035:0),-.35);
     L.clerk.rotation.y=(tall()?Math.PI/2:0)+Math.max(-1.2,Math.min(1.2,dx));L.boss.visible=L.w.bossIn;L.boss.rotation.y=tall()?Math.PI/2:0}
   for(const[r,q]of spin){r.rotation.y=now/900;r.rotation.x=now/1500;q.rotation.y=-now/700;q.rotation.x=1+now/1300}
-  aim(now);cam.updateMatrixWorld();tags();R.render(scene,cam);
+  aim();cam.updateMatrixWorld();tags();R.render(scene,cam);
 }
 root.pdFrame=(n,days=0)=>{R.setAnimationLoop(null);for(let i=0;i<days*120;i++)step(W,4);frame(n,true)}; // for tests: draw one frame
+size();rebuild();
 R.setAnimationLoop(frame);
 }
 })();
