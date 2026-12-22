@@ -20,6 +20,7 @@
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/calculator.js" defer></script>
+<script src="/assets/prozess-demo.js" defer></script>
 </head>
 <body>
 <div style="width: 100%; min-height: 100vh; background: #F6F5F1">
@@ -176,6 +177,42 @@ Invoice_2026-1147.pdf · received by email
 </div>
 </div>
 <p style="background: #E3EFEA; border-radius: 14px; padding: 24px 28px; font-size: 17px; line-height: 1.6"><strong>Your team stays in control.</strong> Unclear cases are flagged and go to a person. Optionally, I handle monitoring, updates and bug fixes with Automation Care.</p>
+</div>
+</section>
+
+<!-- PROCESS EXAMPLE -->
+<section id="example" class="pd" data-process-demo style="padding: 104px 0; background: #14201C; color: #F6F5F1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<p class="eyebrow" style="color: #8FDCC0">Try an example</p>
+<h2 class="h2">See it first, then decide.</h2>
+<p class="lead" style="color: #C9D2CE">A heating company writes its invoices: once the way it works today, once improved. Both versions receive the same jobs. Raise the number of jobs and see where the work piles up.</p>
+</div>
+<div class="pd-stage" data-pd="stage">
+<picture><source media="(max-width: 923px)" srcset="/assets/img/prozess-demo-mobil.jpg"><img src="/assets/img/prozess-demo.jpg" alt="3D model of two processes side by side: paper piles up at several stations in today’s version, while the improved one is almost clear." width="1136" height="560" loading="lazy"></picture>
+<div class="pd-labels" data-pd="labels"></div>
+<div class="pd-day" data-pd="day"></div>
+<button type="button" class="pd-start" data-pd="start"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>Start the process</span></button>
+</div>
+<div class="pd-bar">
+<div><p>Improved means</p><div class="pd-seg"><button type="button" class="pill" data-version="cut" aria-pressed="false">Simplified only</button><button type="button" class="pill" data-version="auto" aria-pressed="true">Simplified and automated</button></div></div>
+<label class="pd-rate" for="pd-rate">Jobs finished per day <output data-pd="rateOut">8</output><input type="range" id="pd-rate" data-pd="rate" min="4" max="14" step="1" value="8"></label>
+<button type="button" class="pill" id="pd-play" data-pd="play">Pause</button>
+</div>
+<p class="pd-info" data-pd="info">Each sheet is a finished job without an invoice.</p>
+<table class="pd-table">
+<thead><tr><th scope="col"><span style="position: absolute; clip-path: inset(50%)">Figure</span></th><th scope="col" style="color: #F0A98A">Today</th><th scope="col" style="color: #8FDCC0">Improved</th></tr></thead>
+<tbody>
+<tr><th scope="row">Until the invoice goes out</th><td data-pd="leadA">7.2 working days</td><td data-pd="leadB">2 hours</td></tr>
+<tr><th scope="row">Office minutes per job</th><td data-pd="minA">32</td><td data-pd="minB">5</td></tr>
+<tr><th scope="row">Jobs a day the office can handle</th><td data-pd="capA">9</td><td data-pd="capB">over 40</td></tr>
+</tbody>
+</table>
+<div style="display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; border-top: 1px solid #33423C; padding-top: 28px">
+<p style="flex: 1 1 480px; font-size: 18px; line-height: 1.6"><strong>In the process audit you see your own process like this:</strong> how it works today, where it stalls when more jobs come in, and what can be improved. Then you decide whether and how to go on.</p>
+<a class="btn" href="mailto:hello@appgut-ventures.de?subject=Intro%20call%3A%20my%20process" style="background: #8FDCC0; color: #14201C">Talk about my process</a>
+</div>
+<p style="font-size: 14px; line-height: 1.5; color: #B9C4BF">An invented example with estimated times, not a promise for your business. The calculation runs only in your browser.</p>
 </div>
 </section>
 

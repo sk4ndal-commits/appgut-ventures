@@ -34,3 +34,40 @@ li{margin:4px 0}
 .pill[aria-pressed="true"]{background:#0E6B53;color:#FFFFFF;border-color:#0E6B53}
 @media (max-width:560px){header .btn{display:none !important}}
 .pill:focus-visible,.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #0E6B53;outline-offset:2px}
+
+/* Process example (assets/prozess-demo.js) */
+.pd-stage{position:relative;height:560px;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#2B5648 0,#1B3A30 55%,#12251F 100%)}
+.pd-stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:pan-y;cursor:grab}
+.pd-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pd-start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:0;padding:0;background:rgba(14,24,20,0.35);cursor:pointer;width:100%;font:inherit}
+.pd-start span{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 28px;border-radius:12px;background:#8FDCC0;color:#14201C;font-weight:600;font-size:18px;box-shadow:0 16px 32px -12px rgba(0,0,0,0.5)}
+.pd-start:hover span{background:#A9E8D0}.pd-start:focus-visible{outline:3px solid #8FDCC0;outline-offset:-6px}
+.pd-loading .pd-start{cursor:progress}.pd-loading .pd-start span{opacity:.6}
+.pd-on .pd-stage picture,.pd-on .pd-start,.pd-failed .pd-start{display:none}
+.pd-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pd-labels>*{position:absolute;left:0;top:0;white-space:nowrap;line-height:1.25;font:500 14px/1.25 'Inter',sans-serif;color:#F6F5F1}
+.pd-labels button{pointer-events:auto;display:block;text-align:left;padding:5px 10px;border:0;border-radius:8px;background:rgba(14,24,20,0.88);cursor:pointer}
+.pd-labels b,.pd-labels span{display:block}.pd-labels b{font-weight:600}.pd-labels span{font-size:13px;color:#C9D2CE}
+.pd-labels .pd-hot span{color:#FFD9A0;font-weight:600}
+.pd-labels button[aria-pressed=true]{background:#F6F5F1;color:#14201C}.pd-labels button[aria-pressed=true] span{color:#4A5752}
+.pd-labels button:focus-visible{outline:3px solid #8FDCC0;outline-offset:2px}
+.pd-lane{text-shadow:0 1px 6px #0E1814,0 0 2px #0E1814}.pd-lane strong{display:block;font:700 20px/1.1 'Space Grotesk',sans-serif}
+.pd-day{position:absolute;right:20px;top:14px;font-size:14px;font-weight:600;color:#F6F5F1}
+.pd-bar{display:flex;flex-wrap:wrap;gap:18px 36px;align-items:flex-end}
+.pd-bar p,.pd-bar label{font-size:14px;color:#C9D2CE}
+.pd-seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pd .pill{background:transparent;color:#F6F5F1;border-color:#4C6158}.pd .pill[aria-pressed="true"]{background:#8FDCC0;color:#14201C;border-color:#8FDCC0}
+.pd .pill:focus-visible{outline-color:#8FDCC0}
+.pd-rate{flex:1 1 260px}.pd-rate output{float:right;font-weight:600;color:#F6F5F1}
+.pd-rate input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+.pd-rate input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#4C6158}.pd-rate input::-moz-range-track{height:6px;border-radius:3px;background:#4C6158}
+.pd-rate input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#8FDCC0;border:0}.pd-rate input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#8FDCC0;border:0}
+.pd-rate input:focus-visible{outline:3px solid #8FDCC0;outline-offset:2px;border-radius:8px}
+#pd-play{display:none}.pd-on #pd-play{display:inline-block}
+.pd-info{font-size:16px;line-height:1.6;color:#C9D2CE;max-width:860px;min-height:3.2em}.pd-info strong{color:#F6F5F1}
+.pd-table{width:100%;border-collapse:collapse;font-size:16px}
+.pd-table th,.pd-table td{text-align:left;padding:14px 12px 14px 0;border-top:1px solid #33423C;vertical-align:baseline}
+.pd-table thead th{border:0;padding-bottom:6px;font-size:14px;font-weight:600}.pd-table tbody th{font-weight:400;color:#C9D2CE}
+.pd-table td{font:600 24px/1.2 'Space Grotesk',sans-serif;width:26%}
+@media (max-width:923px){.pd-stage{height:620px}}
+@media (max-width:760px){.pd-stage{margin:0 -20px;border-radius:0}.pd-labels>*,.pd-labels span{font-size:13px}.pd-labels button{padding:4px 7px}.pd-table{font-size:14px}.pd-table td{font-size:18px;width:29%}}

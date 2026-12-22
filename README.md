@@ -13,6 +13,7 @@ Static website for Appgut Ventures (process automation & AI), hosted on GitHub P
 | `/de/` | Redirect to `/` (old German URL) |
 
 - Styles: `assets/site.css`. Savings calculator: `assets/calculator.js` (runs only in the browser).
+- Process example (`#beispiel` / `#example`): `assets/prozess-demo.js`, texts for both languages in one file. The 3D library three.js 0.160.0 (MIT) is self-hosted in `assets/vendor/` and loads only after a click; before that, the preview images `assets/img/prozess-demo*.jpg` are shown. If you change timings, also update the default figures in the table on both landing pages.
 - Fonts Inter and Space Grotesk are self-hosted in `assets/fonts/` (SIL Open Font License). No cookies, no tracking, no external requests.
 - Booking buttons open an email to `hello@appgut-ventures.de`. To switch to Calendly later, replace the `mailto:` links with the booking link and re-add a Calendly section to both privacy pages.
 
